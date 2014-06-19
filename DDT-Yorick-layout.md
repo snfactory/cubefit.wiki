@@ -24,16 +24,3 @@ The following details the script `run_ddt_galaxy_subtraction_all_regul_variable_
     * returns hash table with members x, y, lambda, data, weight (x, y apparently not used)
     * calls `ddt_get_axis()` - kinda gets WCS for single axis
     * calls `ddt_read_array()` - simple read with BSCALE/BZERO FITS handling
-
-===========================================================
-
-## Yorick peculiarities
-
-* Following the C influence, there are no multiple return values (tuples). Multiple return values 
-  are handled as in C: a function defined with `function foo(&bar)` can make write to `bar` and have
-  the changes reflect to the caller. (Apparently, with the `&`, the variable is evaluated in the
-  caller's scope?
-
-* You'd think `dimsof(<array>)` would return then dimensions of the array: `[d1, d2, d3, ...]`.
-  Instead, the first element is the _number of dimensions_: `[ndim, d1, d2, d3, ...]`.
-  Why couldn't you just get this from the length of the return value?
