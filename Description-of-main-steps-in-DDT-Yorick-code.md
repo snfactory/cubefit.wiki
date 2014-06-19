@@ -1,14 +1,3 @@
-## `ddtpy` Roadmap
-
-- [x] reading in FITS data
-- [ ] reading in PSF models
-- [ ] ...
-- [ ] profit!
-
-=====================================================================
-
-## Description of main steps in DDT Yorick code
-
 ### Main entry point: `run_ddt.i <option_script>`
 
 `<option_script>` is a Yorick file that gets included at some point. It contains all the inputs and output filenames and optional parameters
