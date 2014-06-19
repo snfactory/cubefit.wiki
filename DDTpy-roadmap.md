@@ -1,0 +1,4 @@
+- [x] Read in FITS images
+- [ ] Read in PSF files
+- [ ] ...
+- [ ] profit!
