@@ -26,6 +26,11 @@ Calls `ddt_read_datacube()` repeatedly. Each call:
 * calls `ddt_read_array()` - simple read with BSCALE/BZERO FITS handling
 * returns hash table with members `x, y, lambda, data, weight`. `x, y` apparently not used.
 
+**Header keys**
+
+Reads select keywords from a single FITS header. Uses the final ref if there is one, otherwise, just uses
+the first FITS file in the `in_cube` list.
+
 **PSF creation**
 
 Does different things depending on `PARAM_PSF_TYPE` variable. For `"ES-PSF"`:
@@ -44,4 +49,8 @@ YAML filenames where the FITS files should be.
 **Loading the model**
 
 * calls `ddt_setup_model()` with different parameters depending on whether `galaxy_file` is defined in the
-  input setup script.
+  input setup script. Basically, this just initializes some empty arrays of the right size.
+
+**ADR**
+
+calls `ddt_calculate_adr()` [defined in `ddt_adr.i`]
