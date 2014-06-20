@@ -35,3 +35,5 @@ Does different things depending on `PARAM_PSF_TYPE` variable. For `"ES-PSF"`:
   * calls `ddt_gaussian_moffat_psf()` with inputs `ellipticity` and `alpha`.
     * calls `gaussian_moffat_psf_2d()`
       * calls `gaussian_moffat_psf()`
+
+In the above functions, `ellipticity` and `alpha` are both 2-d arrays where the first axis corresponds to wavelength and the second axis corresponds to time.
