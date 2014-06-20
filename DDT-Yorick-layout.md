@@ -10,15 +10,28 @@ The following details the script `run_ddt_galaxy_subtraction_all_regul_variable_
 
 ### Set-up
 
-`ddt = ddt_setup_ddt(option_include_file)`  (defined in `ddt_setup.i`)
+`ddt = ddt_setup_ddt(option_include_file)`  [defined in `ddt_setup.i`]
 
-* does a few scalar parameter checks
+does a few scalar parameter checks
 
-* calls `ddt_data = ddt_read_dataset(in_cube, ... )` (defined in `ddt_io.i`)
+**cube I/O**
 
-  `in_cube` is a list of cube filenames
+`ddt_data = ddt_read_dataset(in_cube, ... )` [defined in `ddt_io.i`]
 
-  * calls `ddt_read_datacube()` repeatedly
-    * returns hash table with members x, y, lambda, data, weight (x, y apparently not used)
-    * calls `ddt_get_axis()` - kinda gets WCS for single axis
-    * calls `ddt_read_array()` - simple read with BSCALE/BZERO FITS handling
+`in_cube` is a list of cube filenames
+
+Calls `ddt_read_datacube()` repeatedly. Each call:
+
+* calls `ddt_get_axis()` - kinda gets WCS for single axis
+* calls `ddt_read_array()` - simple read with BSCALE/BZERO FITS handling
+* returns hash table with members `x, y, lambda, data, weight`. `x, y` apparently not used.
+
+**PSF creation**
+
+Does different things depending on `PARAM_PSF_TYPE` variable. For `"ES-PSF"`:
+
+* calls `ddt_psf_from_GS(PARAM_PSF_ES, ...)` (input is 2-d array from option file) [defined in `ddt_psf_toolbox.i`]
+  * calls `ddt_ES_param_from_GS()` to calculate `ellipticity` and `alpha`.
+  * calls `ddt_gaussian_moffat_psf()` with inputs `ellipticity` and `alpha`.
+    * calls `gaussian_moffat_psf_2d()`
+      * calls `gaussian_moffat_psf()`
