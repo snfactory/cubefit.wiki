@@ -37,3 +37,11 @@ Does different things depending on `PARAM_PSF_TYPE` variable. For `"ES-PSF"`:
       * calls `gaussian_moffat_psf()`
 
 In the above functions, `ellipticity` and `alpha` are both 2-d arrays where the first axis corresponds to wavelength and the second axis corresponds to time.
+
+For `"G-PSF"` it loads the PSF from FITS files... which is strange because in the example input files, there
+YAML filenames where the FITS files should be.
+
+**Loading the model**
+
+* calls `ddt_setup_model()` with different parameters depending on whether `galaxy_file` is defined in the
+  input setup script.
