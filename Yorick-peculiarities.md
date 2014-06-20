@@ -14,3 +14,6 @@
 * You'd think `dimsof(<array>)` would return then dimensions of the array: `[d1, d2, d3, ...]`.
   Instead, the first element is the _number of dimensions_: `[ndim, d1, d2, d3, ...]`.
   Why couldn't you just get this from the length of the return value?
+
+* So far, it seems like Yorick must have terrible memory management if DDT had to run on a large
+  memory node. The data itself is quite small.
