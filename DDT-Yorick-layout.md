@@ -8,7 +8,7 @@ It takes as an argument the filename of another Yorick script. This script conta
 
 The following details the script `run_ddt_galaxy_subtraction_all_regul_variable_all_epoch.i`
 
-### Set-up
+### 1. Set-up
 
 `ddt = ddt_setup_ddt(option_include_file)`  [defined in `ddt_setup.i`]
 
@@ -53,4 +53,19 @@ YAML filenames where the FITS files should be.
 
 **ADR**
 
-calls `ddt_calculate_adr()` [defined in `ddt_adr.i`]
+* calls `ddt_calculate_adr()` [defined in `ddt_adr.i`]
+* In turn, calls other functions in `ddt_adr.i`.
+* Key return values are paralactic angle of each observation and differential refraction as a
+  function of wavelength for each observation.
+
+**Other stuff**
+
+* calls `ddt_setup_fft()` : Initializes an FFT (not clear to what extent: arrays allocated at this point?)
+* calls `ddt_setup_R()` : sets up supernova offsets, "ranges" and an operator that returns a subset of an input array (as a copy) based on ranges.
+* ... more to document ...
+
+### 2. Prepare (`ddt_prepare_ddt()`)
+
+* calls `ddt_precondition` : divides data array (and other arrays) by the mean
+* guesses the sky based on the data for the final ref
+  
