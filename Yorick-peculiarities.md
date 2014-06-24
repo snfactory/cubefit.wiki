@@ -4,12 +4,21 @@
 
 * Yorick has 1-based indexing while Python/numpy has 0-based indexing.
 
+* Yorick (at least on Ubuntu) doesn't handle history natively. Do `alias yorick='rlwrap yorick'` to fix this.
+
 **Oddities**
 
-* Yorick (at least on Ubuntu) doesn't handle history natively. `alias yorick='rlwrap yorick'` to fix this.
+* Any name can be referenced without error! This is insane:
+  ```
+  > x = blah
+  > x
+  []
+  > double(seriously_not_a_variable)
+  0
+  ```
 
 * Following the C influence, there are no multiple return values (tuples). Multiple return values 
-  are handled as in C: a function defined with `function foo(&bar)` can make write to `bar` and have
+  are handled as in C: a function defined with `function foo(&bar)` can reassign `bar` and have
   the changes reflect to the caller. (Apparently, with the `&`, the variable is evaluated in the
   caller's scope?)
 
@@ -17,5 +26,5 @@
   Instead, the first element is the _number of dimensions_: `[ndim, d1, d2, d3, ...]`.
   Why couldn't you just get this from the length of the return value?
 
-* So far, it seems like Yorick must have terrible memory management if DDT had to run on a large
+* So far, it seems like Yorick must have poor memory management if DDT had to run on a large
   memory node. The data itself is quite small.
