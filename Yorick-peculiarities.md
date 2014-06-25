@@ -8,7 +8,7 @@
 
 **Oddities**
 
-* Any name can be referenced without error! This is insane:
+* Any name can be referenced without error:
   ```
   > x = blah
   > x
@@ -22,9 +22,5 @@
   the changes reflect to the caller. (Apparently, with the `&`, the variable is evaluated in the
   caller's scope?)
 
-* You'd think `dimsof(<array>)` would return then dimensions of the array: `[d1, d2, d3, ...]`.
+* The function `dimsof(<array>)` doesn't return dimensions of the array: `[d1, d2, d3, ...]`.
   Instead, the first element is the _number of dimensions_: `[ndim, d1, d2, d3, ...]`.
-  Why couldn't you just get this from the length of the return value?
-
-* So far, it seems like Yorick must have poor memory management if DDT had to run on a large
-  memory node. The data itself is quite small.
