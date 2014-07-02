@@ -64,7 +64,9 @@ YAML filenames where the FITS files should be.
 * calls `ddt_setup_R()` : sets up supernova offsets, "ranges" and an operator that returns a subset of an input array (as a copy) based on ranges.
 * ... more to document ...
 
-### 2. Prepare (`ddt_prepare_ddt()`) [defined in `ddt_run.i`]
+### 2. "Prepare"
+
+Run `ddt_prepare_ddt()` [defined in `ddt_run.i`]
 
 * calls `ddt_precondition` : divides data array (and other arrays) by the mean
 * calls `ddt_sky_guess_all(ddt.ddt_data)` [defined in `ddt_data_toolbox.i`]: guesses the sky based on all
