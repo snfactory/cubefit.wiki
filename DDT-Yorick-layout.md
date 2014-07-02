@@ -64,10 +64,20 @@ YAML filenames where the FITS files should be.
 * calls `ddt_setup_R()` : sets up supernova offsets, "ranges" and an operator that returns a subset of an input array (as a copy) based on ranges.
 * ... more to document ...
 
-### 2. Prepare (`ddt_prepare_ddt()`)
+### 2. Prepare (`ddt_prepare_ddt()`) [defined in `ddt_run.i`]
 
 * calls `ddt_precondition` : divides data array (and other arrays) by the mean
-* guesses the sky based on the data for the final ref
+* calls `ddt_sky_guess_all(ddt.ddt_data)` [defined in `ddt_data_toolbox.i`]: guesses the sky based on all
+  the data.
+  * for each time slice, calls `ddt_sky_guess`
+  * returns 2-d array of shape `(n_lambda, n_t)`: spatially constant sky estimation.
+* sets `ddt.ddt_data.guess_sky` to the above result.
+* sets `ddt.ddt_model.final_ref_sky` to the slice of the above result that is for the final ref.
+* calculate the difference between the data and sky guess for the final ref
+* set `ddt.galaxy_min_limit` to the global minimum of that difference (scalar)
+* set `ddt.ddt_data.guess_galaxy` to the spatial average of that difference (1-d array in wavelength).
+* set `ddt.data_ref` to that difference.
+* set `ddt.weight_ref` to the final ref's 3-d slice of the main 4-d weight array.
 
 ### 3. Set up regularization
 
@@ -81,5 +91,11 @@ These do something to the model (`ddt_model`) and take as inputs:
 * The "sky guess" for the final ref (`ddt_data.guess_sky`)
 
 * Finally, initializes `ddt_model.galaxy` to an 3-d array of zeros (3-d = spatial and wavelength components).
+  This is actually already done in `ddt_setup_model` (in the case no galaxy file is provided).
 
-### 4. 
+### 4. Fit
+
+* set `ddt.i_fit` to the index of the final ref.
+* set `ddt.fit_final_ref_sky` to false.
+* run `ddt_fit_model_all_epoch()` which operates on the main `ddt` object and takes a few options,
+  including the "minimum limit" for the galaxy: `ddt.galaxy_min_limit`.
