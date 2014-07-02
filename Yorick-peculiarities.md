@@ -6,8 +6,6 @@
 
 * Yorick (at least on Ubuntu) doesn't handle history natively. Do `alias yorick='rlwrap yorick'` to fix this.
 
-**Oddities**
-
 * Any name can be referenced without error:
   ```
   > x = blah
