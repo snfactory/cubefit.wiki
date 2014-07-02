@@ -68,4 +68,18 @@ YAML filenames where the FITS files should be.
 
 * calls `ddt_precondition` : divides data array (and other arrays) by the mean
 * guesses the sky based on the data for the final ref
-  
+
+### 3. Set up regularization
+
+* calls `ddt_setup_regularization_galaxy_xy_normalized_1` (spatial component)
+* calls `ddt_setup_regularization_galaxy_lambda_normalized_3` (wavelength component)
+
+These do something to the model (`ddt_model`) and take as inputs:
+
+* The data and weight cubes of the final ref
+* A prior (`mu_galaxy_xy_prior` or `mu_galaxy_lambda_prior`)
+* The "sky guess" for the final ref (`ddt_data.guess_sky`)
+
+* Finally, initializes `ddt_model.galaxy` to an 3-d array of zeros (3-d = spatial and wavelength components).
+
+### 4. 
