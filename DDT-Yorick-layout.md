@@ -83,14 +83,18 @@ Run `ddt_prepare_ddt()` [defined in `ddt_run.i`]
 
 ### 3. Set up regularization
 
-* calls `ddt_setup_regularization_galaxy_xy_normalized_1` (spatial component)
-* calls `ddt_setup_regularization_galaxy_lambda_normalized_3` (wavelength component)
+* calls `ddt_setup_regularization_galaxy_xy_normalized_1` (spatial component)  
+  and then  
+  calls `ddt_setup_regularization_galaxy_lambda_normalized_3` (wavelength component)
 
-These do something to the model (`ddt_model`) and take as inputs:
+  These take as inputs:
 
-* The data and weight cubes of the final ref
-* A prior (`mu_galaxy_xy_prior` or `mu_galaxy_lambda_prior`)
-* The "sky guess" for the final ref (`ddt_data.guess_sky`)
+  * The model (`ddt.ddt_model`)
+  * The data and weight cubes of the final ref
+  * A prior (`mu_galaxy_xy_prior` or `mu_galaxy_lambda_prior`)
+  * The "sky guess" for the final ref (`ddt.ddt_data.guess_sky`)
+
+  and do something to the model (`ddt.ddt_model`).
 
 * Finally, initializes `ddt_model.galaxy` to an 3-d array of zeros (3-d = spatial and wavelength components).
   This is actually already done in `ddt_setup_model` (in the case no galaxy file is provided).
