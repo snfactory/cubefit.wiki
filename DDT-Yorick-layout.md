@@ -99,5 +99,19 @@ These do something to the model (`ddt_model`) and take as inputs:
 
 * set `ddt.i_fit` to the index of the final ref.
 * set `ddt.fit_final_ref_sky` to false.
-* run `ddt_fit_model_all_epoch()` which operates on the main `ddt` object and takes a few options,
+* run `ddt_fit_model_all_epoch()` [defined in `ddt_optim_toolbox.i`]
+
+  This operates on the main `ddt` object and takes a few options,
   including the "minimum limit" for the galaxy: `ddt.galaxy_min_limit`.
+
+  * run `op_mnb(penalty, x, ...)` from OptimPack
+    * `penalty`: a function, in this case `ddt_penalty_g_all_epoch`
+    * `x` : starting point (set to `ddt.ddt_model.galaxy`)
+    * `xmin` is set to `ddt.galaxy_min_limit`
+  * set `ddt.ddt_model.galaxy_old` to the galaxy before the fit.
+  * set `ddt.ddt_model.galaxy` to the result of the optimization.
+  
+* h_set, ddt.ddt_model, galaxy = x_new;
+* `ddt_setup_G, ddt` : set the `ddt.G` to a list of functions (1 per time slice)
+* calls `sn_sky = ddt_extract_eta_sn_sky_all(ddt, ...)`: calculates the optimal SN and Sky in
+  the chi^2 sense for given PSF and galaxy, including a possible offset of the supernova
