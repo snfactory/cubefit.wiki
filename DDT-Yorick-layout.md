@@ -60,8 +60,8 @@ YAML filenames where the FITS files should be.
 
 **Other stuff**
 
-* calls `ddt_setup_fft()` : Initializes an FFT (not clear to what extent: arrays allocated at this point?)
-* calls `ddt_setup_R()` : sets up supernova offsets, "ranges" and an operator that returns a subset of an input array (as a copy) based on ranges.
+* calls `ddt_setup_fft, ddt` : Initializes an FFT (not clear to what extent: arrays allocated at this point?)
+* calls `ddt_setup_R, ddt` : sets up supernova offsets, "ranges" and an operator that returns a subset of an input array (as a copy) based on ranges.
 * ... more to document ...
 
 ### 2. "Prepare"
