@@ -5,6 +5,10 @@ surprising to someone familiar with Python.
 
 * Yorick has 1-based indexing while Python/numpy has 0-based indexing.
 
+* In Yorick, ranges are inclusive while in python they are not: Given some array `x`, `x(1:5)` is a
+  5-element array in Yorick, but in Python, `x[1:5]` is a 4-element array.
+
+
 * Yorick doesn't handle history natively. Do `alias yorick='rlwrap yorick'`.
 
 * In Yorick, any variable name can be referenced without error, even if it hasn't been defined:
@@ -40,7 +44,11 @@ surprising to someone familiar with Python.
   [1,2,3,4]
   ```
 
-
+  However, Yeti "hash tables" do not copy upon assignment:
+  ```
+  z = h_new("foo", y)
+  ```
+  Changing `z.foo` will change `y`. They point to the same object.
 
 * Following the C influence, there are no multiple return values (tuples). Multiple return values 
   are handled as in C: a function defined with `function foo(&bar)` can reassign `bar` and have
