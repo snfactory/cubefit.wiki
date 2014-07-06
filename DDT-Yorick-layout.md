@@ -90,10 +90,10 @@ Run `ddt_prepare_ddt()` [defined in `ddt_run.i`]
   * sets regul_galaxy_xy.mu_estim to 1 (originally was number of data points/estimate of data variation)
   * sets several other variables to 1 or -1.
   * defines __call__ function that uses the class attributes and the set regularization fn to get a regularization value.
-  and then  
-  calls `ddt_setup_regularization_galaxy_lambda_normalized_3` (wavelength component)
+and then  
+* calls `ddt_setup_regularization_galaxy_lambda_normalized_3` (wavelength component)
 
-  These take as inputs:
+These take as inputs:
 
   * The model (`ddt.ddt_model`)
   * The data and weight cubes of the final ref
