@@ -86,8 +86,8 @@ Run `ddt_prepare_ddt()` [defined in `ddt_run.i`]
 * calls `ddt_setup_regularization_galaxy_xy_normalized_1` (spatial component)  
   * turned this into an object 'regul_galaxy_xy'
   * sets regularization function
-  * sets regul_galaxy_xy.q to inverse spectrum
-  * sets regul_galaxy_xy.mu_estim to 1 (originally was number of data points/estimate of data variation)
+  * sets `regul_galaxy_xy.q` to inverse spectrum
+  * sets `regul_galaxy_xy.mu_estim` to 1 (originally was number of data points/estimate of data variation)
   * sets several other variables to 1 or -1.
   * defines __call__ function that uses the class attributes and the set regularization fn to get a regularization value.
 and then  
