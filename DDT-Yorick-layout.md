@@ -89,9 +89,13 @@ Run `ddt_prepare_ddt()` [defined in `ddt_run.i`]
   * sets `regul_galaxy_xy.q` to inverse spectrum
   * sets `regul_galaxy_xy.mu_estim` to 1 (originally was number of data points/estimate of data variation)
   * sets several other variables to 1 or -1.
-  * defines __call__ function that uses the class attributes and the set regularization fn to get a regularization value.
+  * defines __call__ function that uses the class attributes and the set regularization fn to get a regularization value. Also changes some 'grd' argument.
 and then  
 * calls `ddt_setup_regularization_galaxy_lambda_normalized_3` (wavelength component)
+   * Also turned this into an object
+   * Similar to above, but doesn't set regularization fn, no extra variables set to -1 or 1.
+   * Also just sets mu_estim to 1. Comment in DDT says calculation not implemented yet.
+   * Also has __call__ function, sets regularization value, changes some 'grd' argument.
 
 These take as inputs:
 
