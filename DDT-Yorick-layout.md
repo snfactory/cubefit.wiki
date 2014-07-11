@@ -140,3 +140,6 @@ These take as inputs:
     * `op_nllsq` is a non-linear least squares fit in `OptimPack-3.0/yorick/OptimPack3.i`
     * `recalculate` is set to 1, so this step also redoes `ddt_extract_eta_sn_sky` and updates sn and sky, but it looks like the option is turned off that updates the whole DDT object.
     * if the offset is greater than `n_spaxel_max_galaxy=3`, the final ref is thrown out.
+
+  * calls `ddr_adr_sn = ddt_setup_new_pointing_all`
+  * calls `ddt_extract_eta_sn_sky_all` which runs `ddt_extract_eta_sn_sky` for all final refs and updates the DDT object.
