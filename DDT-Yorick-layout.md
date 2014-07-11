@@ -99,12 +99,11 @@ and then
 
 These take as inputs:
 
-  * The model (`ddt.ddt_model`)
   * The data and weight cubes of the final ref
   * A prior (`mu_galaxy_xy_prior` or `mu_galaxy_lambda_prior`)
   * The "sky guess" for the final ref (`ddt.ddt_data.guess_sky`)
 
-  and do something to the model (`ddt.ddt_model`).
+  and set `regul_galaxy_xy` and `regul_galaxy_lambda` as attributes of the model (`ddt.ddt_model`).
 
 * Finally, initializes `ddt_model.galaxy` to an 3-d array of zeros (3-d = spatial and wavelength components).
   This is actually already done in `ddt_setup_model` (in the case no galaxy file is provided).
@@ -129,3 +128,15 @@ These take as inputs:
 * `ddt_setup_G, ddt` : set the `ddt.G` to a list of functions (1 per time slice)
 * calls `sn_sky = ddt_extract_eta_sn_sky_all(ddt, ...)`: calculates the optimal SN and Sky in
   the chi^2 sense for given PSF and galaxy, including a possible offset of the supernova
+
+* Registration part (maybe this should be separate section):
+  * Sets some parameters, sets the weighting for the alignment refinement 
+    * includes `ddt_calc_residual` (only uses attribute 'm')
+    * the relevant part of this involves making a model cube out of the (fits of) the galaxy, sn, and sky, then doing R(H(model cube)), which I think convolves the model with the psf and then corrects the position.
+  * Register the galaxy in the other final refs:
+    * calls `galaxy_position_fit = ddt_sn_galaxy_registration(ddt, ...)`
+    * the only part used of what this function returns is the galaxy offset `a`, which is x,y coordinates.
+    * offset is found by using op_nllsq to I think minimize (data-model)*weight**2 as a function of `a`.
+    * `op_nllsq` is a non-linear least squares fit in `OptimPack-3.0/yorick/OptimPack3.i`
+    * `recalculate` is set to 1, so this step also redoes `ddt_extract_eta_sn_sky` and updates sn and sky, but it looks like the option is turned off that updates the whole DDT object.
+    * if the offset is greater than `n_spaxel_max_galaxy=3`, the final ref is thrown out.
