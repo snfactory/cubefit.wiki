@@ -1,8 +1,10 @@
+This page gives Kyle's thoughts on possible future improvements to CubeFit (or similar code) as of May 2017, and a bit of history.
+
 ## The Future
 
-CubeFit does a tolerable job estimating the underlying galaxy and fitting the relevant positions most of the time. However there are a few areas where there is room for improvement. Some areas may be looking forward to 
+CubeFit does a tolerable job estimating the underlying galaxy and fitting the relevant positions most of the time. However there are a few areas where there is room for improvement. Some of these are things that could be done in the near term ("current-gen") and some are thinking towards WFIRST ("next-gen").
 
-#### PSF, ADR Fitting
+#### PSF, ADR Fitting [Could be current-gen]
 
 Currently, extracting a SN spectrum is a two-step process:
 
@@ -13,18 +15,20 @@ This means that the PSF model used by CubeFit is not necessarily consistent with
 
 What ExtractStar does *could* be integrated into CubeFit, perhaps by iterating, alternating between position fitting and ADR/PSF fitting.
 
-#### Galaxy model parameterization
+#### Galaxy model parameterization [Next-gen]
 
 One thing I would have liked to look into is autoencoders as a means of reducing the parameter space characterizing galaxy shapes. See for example: http://people.eecs.berkeley.edu/~jregier/publications/regier2015deep.pdf
 
 
-#### Optimization method
+#### Optimization method [Next-gen]
 
 CubeFit has several optimization steps. All use the L-BFGS-B optimiation algorithm with analytic gradients supplied. This works pretty well, but it would be worth investigating other methods. It would also be worth checking if an even lower convergence tolerance gives acceptable results.
 
-#### Full forward model
+#### Full forward model [Next-gen]
 
+Instead of fitting the model to data in *cubes*, one can imagine propagating the model to the *CCD frame* and fitting directly to the CCD data. The advantage would be that the noise characteristics of the data are simpler at the CCD level. Another *possible* advantage might be the ability to optimize or sample parameters describing the transformation from the CCD to the cube. I'm not sure if there are such parameters or if they would benefit from knowledge of what the scene looks like.
 
+This would require the reverse transformation from what is done now: instead of transforming the data from CCD to cube, we have to transform the 3-d model (as a cube) to the CCD.
 
 ## The Past
 
